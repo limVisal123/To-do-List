@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-800 font-sans antialiased;
+    margin: 0;
+    padding: 0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-300;
+  }
+}
+
+@layer components {
+  /* Sidebar active group item */
+  .group-item-active {
+    @apply bg-blue-50 text-blue-700 font-semibold;
+  }
+
+  /* Completed todo card */
+  .todo-completed {
+    @apply opacity-70;
+  }
+
+  /* Custom checkbox */
+  .custom-checkbox {
+    @apply w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center cursor-pointer transition-all duration-200 flex-shrink-0;
+  }
+
+  .custom-checkbox.checked {
+    @apply bg-green-500 border-green-500;
+  }
+
+  .custom-checkbox:hover:not(.checked) {
+    @apply border-blue-400;
+  }
+
+  /* Badge colors */
+  .badge-work    { @apply bg-blue-100 text-blue-700; }
+  .badge-study   { @apply bg-purple-100 text-purple-700; }
+  .badge-personal { @apply bg-orange-100 text-orange-700; }
+  .badge-shopping { @apply bg-pink-100 text-pink-700; }
+  .badge-default  { @apply bg-slate-100 text-slate-600; }
+}
+
+@layer utilities {
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+}
